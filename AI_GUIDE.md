@@ -176,7 +176,7 @@ Save the result as `<repo-name>.devwebui` in the repo root. Then in DevWebUI cli
 
 DevWebUI exposes an MCP server - a thin stdio client over the running daemon, so the GUI and
 agents share one state. Register it as shown in the README's
-[MCP section](README.md#drive-it-from-an-ai-agent-mcp), then use the **43 tools**:
+[MCP section](README.md#drive-it-from-an-ai-agent-mcp), then use the **45 tools**:
 
 **Projects**
 
@@ -217,9 +217,9 @@ agents share one state. Register it as shown in the README's
 
 **Logs, errors & diagnostics**
 
-- `get_logs` - recent in-memory log lines for a process (most recent last).
+- `get_logs` - recent in-memory log lines for a process (most recent last), as plain text. A line the process wrote to its error output starts with `[stderr] `.
 - `get_log_file` - tail a process's on-disk rotating log file (survives daemon restarts and the in-memory cap).
-- `list_errors` - the de-duplicated record of process errors (stderr / crashes / error-looking stdout), most recent first. Each record carries `frames`: the `file` / `line` / `column` locations found in its sample.
+- `list_errors` - the de-duplicated record of process errors (stderr / crashes / error-looking stdout), most recent first. Process and project names are listed once under `processes`; a record carries `frames` (the `file` / `line` / `column` locations found in its sample) when there are any, and `lastSeen` when it differs from `firstSeen`.
 - `open_in_editor` - open a source location in the editor the developer already has running (or `DEVWEBUI_EDITOR`). Pass `file` + `line` (+ optional `column`), and `processId` when the path is relative to that process's cwd. Returns `{ ok: true, editor }` or `{ ok: false, reason }` (`not-found`, `no-editor`, ...).
 - `clear_errors` - clear the error log (optionally for a single process id).
 - `diagnose_process` - Incident Autopilot: a structured root-cause guess (exit code + error log + port ownership + command) plus a suggested remediation (never auto-executed).
@@ -270,10 +270,11 @@ first.
 
 **Threshold alerts**
 
-- `list_alert_rules` / `add_alert_rule` / `remove_alert_rule` - configure rules that fire once a
+- `list_alert_rules` / `add_alert_rule` / `enable_alert_rule` / `disable_alert_rule` /
+  `remove_alert_rule` - configure rules that fire once a
   process's CPU or memory sample stays over a threshold, continuously, for a set duration (e.g.
   "alert if this process exceeds 80% CPU for 2 minutes"). Same GUI (Settings -> Alerts) and CLI
-  (`devwebui alerts add|remove`) surface - all three agree.
+  (`devwebui alerts add|enable|disable|remove`) surface - all three agree.
 - `list_alert_events` / `clear_alert_events` - the fired-event history a rule has produced,
   most recent first; clear it all or for one process.
 

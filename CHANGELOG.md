@@ -6,6 +6,102 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-25
+
+**TL;DR** A large round of fixes: servers stop, restart and update without taking anything else down, settings survive typing mistakes and other computers, and the Windows tray works from the download.
+
+- **Coming from 1.3.0? Download this version once by hand.** The 1.3.0 download cannot update itself. From here on it can. Your projects and settings are kept.
+- **Your servers are safer.** Freeing a port, switching a git branch, saving a setting or adding a project again no longer stops something you did not ask to stop.
+- **Updates cannot leave you without DevWebUI.** A version that does not start is undone, and your servers come back.
+- **Settings sync is dependable**, and says so when it is not.
+- **The Windows tray** quits, restarts and stops everything cleanly when you use the download.
+
+**Everything in this version**
+
+### Added
+
+- **Restart now** finishes an installed update with one click.
+- **Alert rules can be switched on and off** from the page, the command line and AI assistants, without deleting them.
+- **Cancel a clone** that takes too long. Closing the dialog also stops a running scan.
+- **Notices when something happens on its own**: a port was freed, a shortcut was used, or an alert fired. Alerts also count on the bell.
+- **The page says when DevWebUI is not running** and switches off the buttons that could not work.
+- **An Autostart note** explains what the switch does, and **Command** is visible when you add a process.
+
+### Changed
+
+- **An installed update keeps the previous version until the new one has proved it runs.** If it does not start, DevWebUI goes back and starts your servers again.
+- **Updates only come from DevWebUI's GitHub releases**, and on Windows and macOS must be signed by the same publisher.
+- **`DO_NOT_TRACK` now also removes the install id from the update check.**
+- **Signing out of settings sync affects only this computer.** Deleting the cloud copy is a separate button, and it says when it failed.
+- **AI assistants read less text.** `list_errors` says each process and project name once instead of on every record, and no longer repeats each message inside a fingerprint. `get_logs` answers plain lines.
+- **CPU and memory are only measured while someone is looking** or an alert rule needs them.
+- **Smaller download page**: the font is included once instead of twice.
+
+### Fixed
+
+**Starting, stopping and ports**
+
+- Freeing a port no longer ends programs that were only connected to it.
+- Starting a server never stops another server DevWebUI manages, and says which outside program it stopped.
+- A server ended by a signal shows as crashed. One that listens only on `::1` is recognised.
+- On Windows, a command runs the program your shell would run, and a process's own `PATH` is used.
+- **Start all** no longer waits for servers that already run. Checking ports on Windows is faster.
+- A shared Compose stack stays up while another server uses it, and is stopped after a crash or when you quit.
+- After a crash of DevWebUI on Windows, leftover servers are stopped together instead of one by one.
+- **Kill anyway** stays on screen until you answer.
+
+**Projects and files**
+
+- Adding a project that is already loaded, switching a git branch, or a typing mistake in `.devwebui` no longer stops a running server or deletes its alert rules. The mistake is shown with its reason, and goes away when you fix it.
+- A damaged project list is kept as a copy instead of being overwritten.
+- The editor saves a cleared field, and AI assistants can remove optional settings.
+- The Scan buttons work, scanning one folder does not wait for a scan of the whole computer, and a long clone is not cut off.
+- Pasted paths may have quotes around them or start with `~`.
+- Taking over another tool's autostart shows what it will change first, asks, and can be undone.
+
+**Settings and sync**
+
+- A typing mistake in `settings.json` no longer resets your settings. The file is copied and the last good settings stay in use.
+- Saving a setting restarts servers only when the runtime changed.
+- **Sync now** keeps what you just changed. A computer that was offline no longer overwrites newer settings, and a failed sync tries again and says why.
+- Settings from another computer take effect at once.
+
+**Updates and the download**
+
+- The downloaded program updates itself again. In 1.3.0 it took itself for a source copy: **Check for updates** found nothing, the Windows tray icon did not appear, and `devwebui start` failed.
+- DevWebUI keeps its port and its environment settings (such as required sign-in) after an update.
+- Pressing **Update now** twice installs once, and an installed update is not offered again.
+- On Windows, updates also install when DevWebUI was started from PowerShell 7.
+- An interrupted update of a source copy can be finished.
+
+**Logs, errors and alerts**
+
+- Logs no longer break characters or lines, and the log drawer does not jump while you read.
+- Ordinary messages no longer count as errors, and the error badge clears when a server restarts.
+- The page stays quick with many servers.
+- **Diagnose** suggests calls that exist.
+
+**Command line**
+
+- `devwebui stop --help` and `devwebui stop <name>` no longer shut DevWebUI down.
+- `start-process` says "Starting", and with `--wait` it fails when the server does not start.
+- A desktop shortcut that cannot be made says why, and names with any characters work.
+
+**Windows tray**
+
+- **Quit**, **Restart** and **Stop all processes** work when DevWebUI was opened by double-clicking the download.
+- **Shut down** finishes Compose stacks and settings first.
+- The tray icon comes back without a restart: switch off **Hide tray icon**, or open DevWebUI again.
+- Dropping a project folder on the shortcut adds it.
+- Crash recovery never ends another program, signing out of Windows is not reported as a crash, and `DEVWEBUI_PORT` is respected.
+- The page opens once, and tray files of old versions are removed.
+
+**Easier to read and use**
+
+- Status badges and servers with autostart off are readable in the light theme, and search stays visible in a narrow window.
+- Screen readers announce crashes, and every settings switch has a name.
+- Form errors are plain sentences.
+
 ## [1.3.0] - 2026-12-23
 
 **TL;DR** DevWebUI is now a ready-made download for Windows, macOS and Linux, with its own updates. Nothing to build and no Bun to install.

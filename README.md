@@ -42,6 +42,9 @@ tar -xzf devwebui-*.tar.gz
 The Windows and Mac programs are signed by **LUNARWERX LLC**, and Apple has notarized the Mac ones.
 Checksums are in [SHA256SUMS.txt](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/SHA256SUMS.txt). DevWebUI updates itself: **Check for updates** in the menu.
 
+**On the 1.3.0 download?** That one cannot update itself. Download the newest version once by hand; from
+then on it updates itself. Your projects and settings are kept.
+
 **Installed from source before 1.3.0?** That copy keeps working but gets no more updates. Download the
 program instead; your projects and settings in `~/.devwebui` are kept.
 
@@ -154,7 +157,7 @@ state. Start the daemon, then register:
 }
 ```
 
-43 tools cover projects, processes (start/stop/restart, enable/disable, all), logs, the error
+45 tools cover projects, processes (start/stop/restart, enable/disable, all), logs, the error
 log (with jump-to-source via `open_in_editor`), threshold alerts, and the live browser tabs of your dev apps: an opt-in `<script>` snippet lets
 an agent read a page's client-side errors and call inspection tools the app registers on the page. **Full list →** [`AI_GUIDE.md`](AI_GUIDE.md#for-an-ai-driving-devwebui-over-mcp)
 
@@ -169,7 +172,7 @@ an agent read a page's client-side errors and call inspection tools the app regi
 devwebui start | stop | status | list                 # boot / stop the daemon, inspect state
 devwebui start-process | stop-process | restart-process <id|name>
 devwebui start-all | stop-all
-devwebui alerts list | add | remove | events | clear  # threshold alert rules + fired-event history
+devwebui alerts list | add | enable | disable | remove | events | clear  # threshold alert rules + fired-event history
 devwebui open <folder|file.devwebui>                  # add/drop a project; starts it if already added
 devwebui pairing codes | clients | revoke <id>        # local API auth: pairing codes + paired browsers
 devwebui mcp                                           # the stdio MCP server for agents
@@ -198,9 +201,7 @@ credential to send, so with the flag on, dev pages cannot connect and the browse
   Codes expire after 5 minutes. Ten wrong guesses (from anyone) lock pairing for 15 minutes, so a
   misbehaving local process can hold pairing shut for that long; the CLI and MCP are unaffected.
 
-The tray's own restart/quit carry its session token and keep working. _Stop all processes_ in the
-native tray and the `stopAll` action of `DevWebUI-Tray.ps1` do not send a credential yet, so both
-are refused while enforcement is on; use `devwebui stop-all` instead.
+The tray's Restart, Quit and _Stop all processes_ carry its session token and keep working.
 
 </details>
 
@@ -214,7 +215,7 @@ DevWebUI runs entirely on your machine: a single daemon on your localhost, under
 
 - **Settings sync**: sign in with a LunarWerx Connections account to sync a small allowlist of
   portable prefs + theme across machines. Off by default; only runs after you explicitly enable it
-  in Settings, and `@cnct/connect` (the SDK it needs, which also ships the settings-store locker
+  in Settings. Signing out on one computer leaves the others signed in. `@cnct/connect` (the SDK it needs, which also ships the settings-store locker
   client) is an optional dependency that is installed but never imported or initialized unless
   you do.
 - **Anonymous install ping**: the update check (`GET /api/updates`, cached 5 minutes, fired when
@@ -230,7 +231,7 @@ DevWebUI runs entirely on your machine: a single daemon on your localhost, under
   is a name from DevWebUI's own code and a number, never a project, command, path or a setting's
   value, and they wait in `~/.devwebui/usage-counts.json` until they go. A start-up event and a few
   project and process actions are counted separately, without any id. Set
-  `DEVWEBUI_NO_PING=1` to turn it off (the older `DEVWEBUI_PULSE_DISABLE=1` /
+  `DEVWEBUI_NO_PING=1` or `DO_NOT_TRACK=1` to turn it off (the older `DEVWEBUI_PULSE_DISABLE=1` /
   `CONNECTIONS_PULSE_DISABLE=1` still work too); it's already off automatically in dev/test/CI
   runs.
 
@@ -279,11 +280,11 @@ nothing else to install. macOS and Linux tray support is on the roadmap.
 **How is DevWebUI different from PM2's web UI, hotel, or exo?**
 Hotel and exo are local dev-server GUIs that haven't shipped a release in a while, and PM2's web
 dashboard (PM2 Plus / PM2.io) is a paid product beyond its free tier. DevWebUI is actively
-maintained, free, and local-first, and pairs its GUI with a 43-tool MCP server so AI agents can
+maintained, free, and local-first, and pairs its GUI with a 45-tool MCP server so AI agents can
 drive the same daemon you click.
 
 **Can AI agents control DevWebUI directly?**
-Yes. DevWebUI ships a stdio MCP server (`devwebui mcp`) with 43 tools
+Yes. DevWebUI ships a stdio MCP server (`devwebui mcp`) with 45 tools
 covering projects, starting/stopping/restarting processes, enabling/disabling them, logs, the
 error log, and threshold alerts. It's a thin client over the same running daemon the GUI uses, so
 an agent and a human see and change the same state.
