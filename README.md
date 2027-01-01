@@ -24,8 +24,8 @@ A dashboard and MCP server for your local dev servers. Start, stop and watch the
 | System | Download |
 |---|---|
 | **Windows** | [devwebui-windows-x64.exe](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-windows-x64.exe) |
-| **macOS**, Apple silicon | [devwebui-macos-arm64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-macos-arm64.tar.gz) |
-| **macOS**, Intel | [devwebui-macos-x64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-macos-x64.tar.gz) |
+| **macOS**, Apple silicon | [devwebui-macos-arm64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/download/v1.4.0/devwebui-macos-arm64.tar.gz) |
+| **macOS**, Intel | [devwebui-macos-x64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/download/v1.4.0/devwebui-macos-x64.tar.gz) |
 | **Linux** x64 | [devwebui-linux-x64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-linux-x64.tar.gz) |
 | **Linux** ARM | [devwebui-linux-arm64.tar.gz](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-linux-arm64.tar.gz) |
 
@@ -38,6 +38,8 @@ A dashboard and MCP server for your local dev servers. Start, stop and watch the
 tar -xzf devwebui-*.tar.gz
 ./devwebui          # then open http://localhost:4000
 ```
+
+The newest Mac download is 1.4.0 for now; Windows and Linux are ahead of it.
 
 The Windows and Mac programs are signed by **LUNARWERX LLC**, and Apple has notarized the Mac ones.
 Checksums are in [SHA256SUMS.txt](https://github.com/LunarWerxs/DevWebUI/releases/latest/download/SHA256SUMS.txt). DevWebUI updates itself: **Check for updates** in the menu.
@@ -219,8 +221,8 @@ DevWebUI runs entirely on your machine: a single daemon on your localhost, under
   client) is an optional dependency that is installed but never imported or initialized unless
   you do.
 - **Anonymous install ping**: the update check (`GET /api/updates`, cached 5 minutes, fired when
-  the GUI loads or on the opt-in auto-update timer) is answered by an install counter at
-  `studio.connections.icu` that proxies GitHub's own releases feed, and the request carries a
+  the GUI loads or on the opt-in auto-update timer) first asks an install counter at
+  `studio.connectionsapi.com`, then GitHub's own releases feed. The request to the counter carries a
   random per-install id plus your app version and OS family (Windows / macOS / Linux) so we know
   roughly how many installs exist. From that request, the server also derives and stores a coarse
   location (country, region, city, timezone), your network's ASN, locale, and a truncated user

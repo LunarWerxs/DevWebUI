@@ -6,6 +6,18 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.1] - 2027-01-01
+
+### Changed
+
+- **The libraries inside DevWebUI are up to date**, with their latest security fixes.
+- The footer links to our GitHub page.
+- This version is for Windows and Linux. The newest Mac download stays [1.4.0](https://github.com/LunarWerxs/DevWebUI/releases/tag/v1.4.0) for now.
+
+### Fixed
+
+- **Check for updates** always finds a new version. When the first address it asks names none, it now asks GitHub instead of saying you are up to date.
+
 ## [1.4.0] - 2026-12-25
 
 **TL;DR** A large round of fixes: servers stop, restart and update without taking anything else down, settings survive typing mistakes and other computers, and the Windows tray works from the download.
