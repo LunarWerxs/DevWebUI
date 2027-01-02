@@ -7,6 +7,8 @@ A dashboard and MCP server for your local dev servers. Start, stop and watch the
 **[Download](https://github.com/LunarWerxs/DevWebUI/releases/latest)** · [Quick start](#quick-start) · [Website](https://devwebui.lunarwerx.com/) · [For AI agents](#drive-it-from-an-ai-agent-mcp) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
 
 [![Stars](https://img.shields.io/github/stars/LunarWerxs/DevWebUI?color=f6b02e)](https://github.com/LunarWerxs/DevWebUI/stargazers) [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lunarwerxs-devwebui-89a9de31/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lunarwerxs-devwebui-89a9de31)
+
 
 ## TL;DR
 
